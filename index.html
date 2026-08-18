@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b99bd8"><meta name="description" content="D's private offline digital home">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css">
+<title>D's Internet Corner</title>
+</head>
+<body>
+<div id="lock" class="lock"><div class="lock-card"><div class="biglogo">D<span>🎧</span></div><h1>D's Corner</h1><p id="lockHint">Enter your 4-digit PIN</p><div id="pinDots" class="pinDots">○ ○ ○ ○</div><div id="pinPad" class="pinPad"></div><button id="setPin" class="ghost">Set/change PIN</button></div></div>
+
+<header class="topbar"><button id="back" class="icon hidden">←</button><div class="title"><b id="title">D's Internet Corner</b><small id="subtitle">my tiny digital home ♡</small></div><button class="icon" id="settingsBtn">⚙️</button></header>
+<main id="pages">
+
+<section class="page active" id="home">
+  <div class="welcome card"><span class="eyebrow">WELCOME HOME</span><h1>♡ D's Corner ♡</h1><p>A little offline universe for music, art, memories, journaling and everything I love.</p><div class="quick"><button data-open="radio">▶ Music</button><button data-open="journal">✍️ Journal</button><button data-open="doodle">🎨 Doodle</button></div></div>
+  <div id="homeGrid" class="grid"></div>
+</section>
+
+<section class="page" id="radio"><div class="card">
+  <div class="album">🎧</div><span class="eyebrow">2018 FM</span><h2 id="songName">No song selected</h2><p id="songInfo">Add your own music. Files are stored locally for offline playback.</p>
+  <input id="seek" type="range" min="0" max="100" value="0"><div class="times"><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div>
+  <div class="playerBtns"><button id="prev">⏮</button><button id="play" class="play">▶</button><button id="next">⏭</button></div>
+  <label class="pill">＋ Add music<input id="audioFiles" type="file" accept="audio/*" multiple hidden></label>
+  <div id="songList" class="list"></div><audio id="audio"></audio>
+</div></section>
+
+<section class="page" id="journal"><div class="toolbar"><button id="newJournal">＋ New page</button><button id="journalSearchBtn">🔎 Find</button></div><div id="journalList" class="list"></div>
+<div id="journalEditor" class="card hidden"><input id="jTitle" placeholder="Page title"><textarea id="jText" placeholder="Type here, or draw below..."></textarea>
+<div class="toolbar mini"><button data-jtool="pen">✒️</button><button data-jtool="pencil">✏️</button><button data-jtool="marker">🖍️</button><button data-jtool="eraser">🧽</button><input id="jColor" type="color" value="#76519c"><input id="jSize" type="range" min="1" max="30" value="5"><button id="jClear">Clear</button></div>
+<div class="toolbar mini"><span class="muted">Decorate</span><button class="stamp" data-stamp="♡">♡</button><button class="stamp" data-stamp="✿">✿</button><button class="stamp" data-stamp="☁">☁</button><button class="stamp" data-stamp="✦">✦</button><button class="stamp" data-stamp="〰">〰</button></div>
+<canvas id="jCanvas"></canvas><button id="saveJournal" class="wide">💾 Save page</button></div></section>
+
+<section class="page" id="doodle"><div class="card"><div class="toolbar mini"><button data-dtool="pen">✒️</button><button data-dtool="pencil">✏️</button><button data-dtool="marker">🖍️</button><button data-dtool="brush">🖌️</button><button data-dtool="blend">🫧</button><button data-dtool="eraser">🧽</button><input id="dColor" type="color" value="#76519c"><input id="dSize" type="range" min="1" max="50" value="8"><button id="dUndo">↶</button><button id="dClear">Clear</button></div><canvas id="dCanvas"></canvas><button id="saveDoodle" class="wide">💾 Save doodle</button></div></section>
+
+<section class="page" id="camera"><div class="card"><video id="video" autoplay playsinline></video><canvas id="photoCanvas" hidden></canvas><div class="toolbar"><button id="cameraStart">📷 Start</button><button id="cameraFlip">🔄 Flip</button><button id="cameraSnap" class="primary">◉ Capture</button></div><div class="toolbar mini"><label>Filter <select id="filter"><option value="none">Original</option><option value="vintage">Vintage</option><option value="dream">Dreamy</option><option value="faded">Faded</option><option value="mono">Old film</option></select></label><label>Grain <input id="grain" type="range" min="0" max="30" value="8"></label><label>Date stamp <input id="dateStamp" type="checkbox"></label></div><div id="cameraMsg" class="muted">Camera access is only requested when you tap Start.</div></div></section>
+
+<section class="page" id="memories"><div class="toolbar"><button id="clearMemories">🗑️ Clear all</button></div><div id="memoryGrid" class="memoryGrid"></div></section>
+
+<section class="page" id="trackers"><div class="toolbar"><button id="addTracker">＋ New tracker</button></div><div id="trackerList" class="list"></div></section>
+
+<section class="page" id="planner"><div class="card"><h2>📅 Planner</h2><input id="planDate" type="date"><textarea id="planText" placeholder="What are you doing?"></textarea><div class="toolbar"><button id="savePlan">💾 Save</button><button id="addReminder">🔔 Reminder</button></div></div><div id="planList" class="list"></div></section>
+
+<section class="page" id="stickers"><div class="card"><h2>🎀 Sticker Studio</h2><p>Tap a sticker, then drag it around your board.</p><div id="stickerTray" class="stickerTray"></div></div><div id="stickerBoard" class="board"></div></section>
+
+<section class="page" id="creative"><div class="card"><h2>💜 Creative Corner</h2><p>Your projects, ideas and notes.</p><textarea id="creativeText" placeholder="Write ideas here..."></textarea><button id="saveCreative" class="wide">💾 Save</button></div></section>
+
+<section class="page" id="search"><div class="card"><input id="searchBox" class="search" placeholder="🔎 Search your corner..."><div id="results"></div></div></section>
+
+<section class="page" id="settings"><div class="card"><h2>⚙️ Customize</h2><label>Background <input id="bg" type="color"></label><label>Cards <input id="cards" type="color"></label><label>Accent <input id="accent" type="color"></label><label>Font <select id="font"><option value="system">System</option><option value="Georgia">Elegant serif</option><option value="Trebuchet MS">Soft rounded</option><option value="Courier New">Typewriter</option><option value="cursive">Handwritten</option></select></label><label>Dark mode <input id="dark" type="checkbox"></label><button id="saveTheme" class="wide">💾 Save appearance</button><hr><button id="exportBtn" class="wide">⬇️ Export backup</button><label class="pill wide">⬆️ Restore backup<input id="restoreBtn" type="file" accept=".json" hidden></label><button id="changePin" class="wide">🔐 Change PIN</button></div></section>
+</main>
+<nav class="bottom"><button data-open="home">🏠<small>Home</small></button><button data-open="search">🔎<small>Search</small></button><button id="installBtn" class="hidden">📱<small>Install</small></button><button data-open="settings">⚙️<small>Settings</small></button></nav>
+<script src="app.js"></script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});</script>
+</body></html>
